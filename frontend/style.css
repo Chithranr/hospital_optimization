@@ -1,0 +1,237 @@
+:root {
+  color-scheme: dark;
+  --bg: #050814;
+  --panel: rgba(12, 26, 51, 0.92);
+  --panel-strong: rgba(10, 20, 44, 0.98);
+  --cyan: #34d6ff;
+  --blue: #00a8ff;
+  --border: rgba(66, 153, 255, 0.18);
+  --text: #e8f6ff;
+  --muted: #9bb3ca;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, rgba(0, 177, 255, 0.12), transparent 28%),
+              linear-gradient(180deg, #020314 0%, #050814 100%);
+  color: var(--text);
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  background: #020314;
+}
+
+.sidebar {
+  flex: 0 0 280px;
+  width: 280px;
+  min-width: 280px;
+  background: linear-gradient(180deg, rgba(10, 22, 42, 0.98), rgba(7, 12, 30, 0.98));
+  border-right: 1px solid rgba(255,255,255,.06);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+}
+
+.main-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 2.5rem 2rem;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.brand {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.75rem;
+}
+
+.sidebar .nav {
+  margin-top: 1rem;
+}
+
+.brand-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #00f6ff, #0a84ff);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: #020617;
+  box-shadow: 0 0 30px rgba(0, 241, 255, 0.18);
+}
+
+.sidebar h2,
+.sidebar p {
+  margin: 0;
+}
+
+.nav-link {
+  display: block;
+  color: rgba(255,255,255,.85);
+  margin-bottom: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.85rem;
+  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: #ffffff;
+  background: rgba(0, 184, 255, 0.14);
+  border-left: 3px solid var(--cyan);
+}
+
+.main-content {
+  padding: 2.5rem 2rem;
+}
+
+header h1 {
+  font-size: clamp(2rem, 2.5vw, 2.6rem);
+}
+
+.status-pill {
+  color: #cde9ff;
+  background: rgba(1, 57, 93, 0.72);
+}
+
+.status-pill .dot {
+  width: 10px;
+  height: 10px;
+  background: #4ef4ff;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 0.8rem;
+}
+
+.metric-card,
+.dashboard-panel,
+.card-glow,
+.form-glow {
+  background: var(--panel);
+  border: 1px solid rgba(52, 214, 255, 0.09);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 136, 255, 0.08);
+}
+
+.metric-card {
+  padding: 1.8rem;
+  min-height: 140px;
+}
+
+.metric-card h6 {
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.metric-value {
+  font-size: 2.6rem;
+  font-weight: 700;
+  display: block;
+}
+
+.dashboard-panel {
+  border-radius: 28px;
+}
+
+.panel-header h5,
+.section-header h3 {
+  margin: 0;
+}
+
+.glass-panel {
+  background: rgba(5, 8, 20, 0.8);
+  padding: 1.2rem;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.table td,
+.table th {
+  border-top: 0;
+  color: #e8f6ff;
+}
+
+.btn-cyan {
+  background: linear-gradient(135deg, #34d6ff, #0b8eff);
+  color: #020617;
+  border: none;
+}
+
+.btn-cyan:hover {
+  background: linear-gradient(135deg, #2cc9ff, #0b7de2);
+}
+
+.form-control-dark,
+.form-select-dark {
+  background: rgba(11, 20, 44, 0.95);
+  border: 1px solid rgba(66, 153, 255, 0.1);
+  color: #f4fbff;
+}
+
+.form-control-dark:focus,
+.form-select-dark:focus {
+  border-color: #34d6ff;
+  box-shadow: 0 0 0 0.15rem rgba(52, 214, 255, 0.15);
+}
+
+.recommendation-grid .card-glow {
+  min-height: 140px;
+}
+
+.map-panel {
+  min-height: 420px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+#heatmap {
+  width: 100%;
+  height: 420px;
+}
+
+.badge {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1199px) {
+  .sidebar {
+    width: 100%;
+    flex: 0 0 100%;
+    min-width: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .app-shell {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 767px) {
+  .main-content { padding: 20px 16px; }
+  .sidebar { padding-bottom: 1.5rem; }
+}

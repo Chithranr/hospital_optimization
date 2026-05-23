@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CMNR Quantum Emergency Dashboard</title>
+    <meta name="description" content="Quantum-enhanced emergency hospital optimization command center." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" crossorigin src="/assets/index-lSfyAgFt.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B8OuOjsB.css">
+  </head>
+  <body class="bg-slate-950 text-slate-100">
+    <div id="root"></div>
+  </body>
+</html>
+
+          <table class="table table-borderless text-white align-middle" id="hospitalTable">
+            <thead>
+              <tr>
+                <th>Hospital</th>
+                <th>Location</th>
+                <th>ICU Beds</th>
+                <th>Ventilators</th>
+                <th>Doctors</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="patients" class="mb-5">
+        <div class="row gy-4">
+          <div class="col-xl-5">
+            <div class="dashboard-panel p-4 h-100">
+              <h5 class="mb-3">Emergency Patient Intake</h5>
+              <form id="patientForm" class="form-glow">
+                <div class="mb-3">
+                  <label class="form-label">Patient Name</label>
+                  <input id="patientName" class="form-control form-control-dark" required placeholder="Enter name" />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Severity Level</label>
+                  <select id="severityLevel" class="form-select form-select-dark" required>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Critical">Critical</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Location</label>
+                  <input id="patientLocation" class="form-control form-control-dark" required placeholder="Zone / Block" />
+                </div>
+                <div class="mb-3 form-check form-switch">
+                  <input id="icuRequired" class="form-check-input" type="checkbox" checked />
+                  <label class="form-check-label" for="icuRequired">ICU Required</label>
+                </div>
+                <button type="submit" class="btn btn-cyan w-100 mb-2">Register Emergency</button>
+                <button id="runQuantum" type="button" class="btn btn-outline-info w-100">Run Quantum Allocation</button>
+              </form>
+            </div>
+          </div>
+          <div class="col-xl-7">
+            <div class="dashboard-panel p-4">
+              <div class="panel-header d-flex justify-content-between align-items-center mb-3">
+                <h5>Emergency Cases</h5>
+                <span id="emergencyCount" class="badge bg-danger">0 active</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-borderless text-white align-middle" id="patientTable">
+                  <thead>
+                    <tr>
+                      <th>Patient</th>
+                      <th>Severity</th>
+                      <th>Location</th>
+                      <th>ICU</th>
+                      <th>Assigned Hospital</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="optimizer" class="mb-5">
+        <div class="dashboard-panel p-4">
+          <div class="panel-header d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h5>Smart Hospital Recommendation</h5>
+              <p class="text-muted mb-0">Quantum-inspired decision support selects the most capable hospital.</p>
+            </div>
+            <span id="quantumStatus" class="badge bg-success">Quantum Optimization Successfully Executed</span>
+          </div>
+          <div class="recommendation-grid row g-3">
+            <div class="col-md-4 card-glow p-4">
+              <h6>Recommended Hospital</h6>
+              <p id="recommendHospital" class="fs-4">Initializing...</p>
+            </div>
+            <div class="col-md-4 card-glow p-4">
+              <h6>Reason</h6>
+              <p id="recommendReason" class="fs-6">Awaiting optimization result</p>
+            </div>
+            <div class="col-md-4 card-glow p-4">
+              <h6>Priority Estimate</h6>
+              <p id="recommendPriority" class="fs-4">High</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="map" class="mb-5">
+        <div class="dashboard-panel p-4">
+          <div class="panel-header d-flex justify-content-between align-items-center mb-3">
+            <h5>Emergency Heatmap</h5>
+            <span class="badge bg-light text-dark">Hospital status view</span>
+          </div>
+          <div id="heatmap" class="map-panel"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal fade" id="hospitalModal" tabindex="-1" aria-labelledby="hospitalModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-white border-secondary">
+        <div class="modal-header border-bottom border-secondary">
+          <h5 class="modal-title" id="hospitalModalLabel">Add New Hospital</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="hospitalForm">
+            <input type="hidden" id="hospitalId" value="" />
+            <div class="mb-3">
+              <label class="form-label">Hospital Name</label>
+              <input id="hospitalName" class="form-control form-control-dark" required placeholder="CMNR Central" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Location</label>
+              <input id="hospitalLocation" class="form-control form-control-dark" required placeholder="Sector 9" />
+            </div>
+            <div class="mb-3 row gap-2">
+              <div class="col-sm-6">
+                <label class="form-label">ICU Beds</label>
+                <input id="hospitalICU" type="number" min="0" value="12" class="form-control form-control-dark" required />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Ventilators</label>
+                <input id="hospitalVent" type="number" min="0" value="8" class="form-control form-control-dark" required />
+              </div>
+            </div>
+            <div class="mb-3 row gap-2">
+              <div class="col-sm-6">
+                <label class="form-label">Doctors</label>
+                <input id="hospitalDoctors" type="number" min="0" value="16" class="form-control form-control-dark" required />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Latitude</label>
+                <input id="hospitalLat" type="number" step="0.0001" value="17.4426" class="form-control form-control-dark" required />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Longitude</label>
+              <input id="hospitalLng" type="number" step="0.0001" value="78.3490" class="form-control form-control-dark" required />
+            </div>
+            <button type="submit" class="btn btn-cyan w-100">Save Hospital</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-BiZ7LjqIfg3DzOkm7F5TfLhs8Z4wQ7sU7+/5UQ4X5mGKQ1YYX8f9uT1mN6sazdR9" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha512-Vh8InA3gLjWjK9gGYmW2Zt3OHDZUz0JGp+e9FT3s4Jp3/CfW5c/4quL8t+9f9Wya0YplzQ+uZ0PvKc7gmE2jEA==" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
